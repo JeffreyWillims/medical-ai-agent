@@ -1,0 +1,16 @@
+# Security
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDEs
+.idea/
+.vscode/
+
+# Celery / Redis / ML
+celerybeat-schedule
+*.pkl

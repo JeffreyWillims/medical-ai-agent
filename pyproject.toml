@@ -1,0 +1,35 @@
+# python 3.12+ (pyproject.toml)
+[tool.poetry]
+name = "medical-ai-agent"
+version = "0.1.0"
+description = "Enterprise AI Health Agent"
+authors = ["Eugene <jackiejenks808@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.110.0"
+uvicorn = {extras = ["standard"], version = "^0.28.0"}
+pydantic = "^2.6.0"
+pydantic-settings = "^2.2.0"
+langchain = "^0.1.0"
+langchain-openai = "^0.0.2"
+# PyTorch (CPU version by default for initial dev to save space)
+torch = {version = "^2.2.0", source = "pytorch"}
+scikit-learn = "^1.4.0"
+opencv-python-headless = "^4.9.0" # Строго headless для Docker
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.0"
+ruff = "^0.3.0" # Замена Flake8/Black (написан на Rust, в 10-100x быстрее)
+mypy = "^1.8.0"
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
